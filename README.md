@@ -47,4 +47,4 @@ The project includes an interactive HTML dashboard featuring:
 - Tanush Pratap Chand
 
 ## Tools and Technologies
-LAMMPS | OVITO | Molecular Dynamics | HTML | CSS | JavaScript
+LAMMPS | OVITO | Molecular Dynamics | HTML | 
