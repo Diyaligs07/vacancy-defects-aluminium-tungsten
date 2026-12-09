@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vacancy defects in Al and W: MD results</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Newsreader:wght@500;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f2f5f7;--ink:#1d2433;--mut:#5f6b7e;--line:#d3dae3;--al:#2f6bd0;--w:#d9622b;--dn:#c2372d;--sl:#e8edf2;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b27;--ink:#e6e9f1;--mut:#9aa5ba;--line:#323a4e;--al:#7aa2f2;--w:#f0894f;--dn:#ff7a6e;--sl:#232a3b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171b27;--ink:#e6e9f1;--mut:#9aa5ba;--line:#323a4e;--al:#7aa2f2;--w:#f0894f;--dn:#ff7a6e;--sl:#232a3b;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:940px;margin:0 auto;padding:28px 18px 56px}
+h1,h2,h3{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.8rem)}
+h2{font-size:1.5rem;margin-bottom:.4rem}
+h3{font-size:1.15rem}
+p{max-width:68ch;margin:.4rem 0}
+.sub{color:var(--mut);font-size:1.05rem;margin-top:.5rem}
+section{border-top:1px solid var(--line);padding:26px 0 10px;margin-top:26px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:14px 0}
+.ctl label{font-weight:600}
+input[type=range]{flex:1 1 240px;accent-color:var(--w)}
+select{font:inherit;color:var(--ink);background:var(--sl);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+output{font-family:Newsreader,Georgia,serif;font-size:1.6rem;min-width:4.2em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
+.metal{border-left:4px solid var(--c);padding-left:14px}
+.metal h3{color:var(--c);margin-bottom:6px}
+.r{display:grid;grid-template-columns:1fr auto 4.6em;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.r b{font-variant-numeric:tabular-nums;font-weight:600}
+.r i{font-style:normal;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.r i.dn{color:var(--dn)}
+svg{display:block;width:100%;height:auto}
+.t{fill:var(--mut);font-size:11px}.g{stroke:var(--line);stroke-width:1}
+.lg{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;color:var(--mut);margin-top:4px}
+.lg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--mut)}th:first-child,td:first-child{text-align:left}
+ul{padding-left:1.2em;max-width:70ch}li{margin:.35rem 0}
+.note{color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>How vacancies weaken aluminum and tungsten</h1>
+<p class="sub">Molecular dynamics of FCC Al and BCC W with 0 to 5 % randomly removed atoms. Work in progress: 3 random seeds per concentration, values are mean ± standard deviation.</p>
+<p class="note">Vaghela Krutarth Yogeshkumar, Savi Gupta, Diyali Girisan Smitha, Tanush Pratap Chand</p>
+</header>
+
+<section>
+<h2>Move the vacancy slider</h2>
+<p>Each value is compared with the same metal at 0 % vacancies. Red means a loss.</p>
+<div class="ctl"><label for="sl">Vacancies</label><input id="sl" type="range" min="0" max="5" step="1" value="3"><output id="ov"></output></div>
+<div class="two" id="cards"></div>
+</section>
+
+<section>
+<h2>Trends across concentrations</h2>
+<div class="ctl"><label for="ps">Property</label><select id="ps"></select></div>
+<div id="c1"></div>
+<p class="note">Normalized to the 0 % value of each metal. Bars show ± one standard deviation over seeds. Hover a point for the exact value.</p>
+</section>
+
+<section>
+<h2>What the results suggest</h2>
+<ul>
+<li><b>Strength falls much faster than stiffness.</b> At 5 % vacancies the peak stress drops 53 % in Al (7.74 to 3.61 GPa) and 11 % in W (27.0 to 24.0 GPa). E[100] drops 23 % and 9 %.</li>
+<li><b>Vacancies soften one shear mode.</b> The tetragonal shear modulus C′ = (C11 − C12)/2 falls 25 % in Al and 10 % in W at 5 %, while C44 rises about 3 % and 5 %. That is why E[100] drops while the averaged shear modulus G barely moves in W.</li>
+<li><b>Al yields by dislocations.</b> In the single seed analyzed with OVITO, dislocation lines appear at strain 0.14 for the perfect crystal and near 0.07 at 5 % vacancies.</li>
+<li><b>W shows no dislocation lines.</b> Near strain 0.09 to 0.10, a group of exactly 600 of the 2000 atoms leaves BCC and is labeled FCC-like or disordered, and the crystal is fully BCC again by 0.16 (chart below). The mechanism is not yet confirmed.</li>
+</ul>
+<h3 style="margin-top:18px">Tungsten, 0 % vacancies: local structure during tension</h3>
+<div id="c2"></div>
+<p class="note">Polyhedral template matching in OVITO, one seed. “Other” includes 22 HCP atoms at strain 0.15.</p>
+</section>
+
+<section>
+<h2>Full results</h2>
+<div class="ctl"><label for="ms">Metal</label><select id="ms"><option>Al</option><option>W</option></select></div>
+<div class="tw"><table id="tb"></table></div>
+<p class="note">E[100], G, B, C<sub>ij</sub>: static calculation at 0 K. Peak stress, strain at peak and E (tensile): 300 K tension along [100] at 10⁹ s⁻¹.</p>
+</section>
+
+<section>
+<h2>Validation of the potentials</h2>
+<div class="tw"><table>
+<tr><th>Property</th><th>Al simulated</th><th>Al reference</th><th>W simulated</th><th>W reference</th></tr>
+<tr><td>Lattice constant (Å)</td><td>4.050</td><td>4.05</td><td>3.143</td><td>3.165</td></tr>
+<tr><td>C11 (GPa)</td><td>113.8</td><td>107.3</td><td>523.0</td><td>522</td></tr>
+<tr><td>C12 (GPa)</td><td>61.5</td><td>60.1</td><td>202.2</td><td>204</td></tr>
+<tr><td>C44 (GPa)</td><td>31.6</td><td>28.3</td><td>160.9</td><td>161</td></tr>
+<tr><td>Cohesive energy (eV/atom)</td><td>-</td><td>-</td><td>8.900</td><td>8.90</td></tr>
+<tr><td>Vacancy formation energy (eV)</td><td>-</td><td>-</td><td>3.82</td><td>3.1 to 4.0</td></tr>
+</table></div>
+<p class="note">Al reference values are experimental at 300 K, so the 0 K simulation is expected to be a little stiffer. Cohesive and Al vacancy energies will be added from the validation runs.</p>
+</section>
+
+<section>
+<h2>Methods and limits</h2>
+<ul>
+<li>LAMMPS with the Mishin 1999 EAM potential for Al and the Marinica 2013 EAM4 potential for W. Structure analysis in OVITO (PTM, DXA, atomic strain).</li>
+<li>Periodic cells of 2048 atoms (Al) and 2000 atoms (W). Vacancies are removed at random, then the cell is relaxed.</li>
+<li>Elastic constants come from ±0.1 % strains, with Voigt-Reuss-Hill averaging for B, G and E.</li>
+<li>Tension runs at 300 K along [100] at a strain rate of 10⁹ s⁻¹, with zero pressure on the lateral faces.</li>
+<li>Limits: very high strain rate, small periodic cells, one loading direction and three seeds. Stress-strain curves and OVITO images will be added to this page.</li>
+</ul>
+</section>
+</main>
+<script>
+var C=[0,.1,.5,1,2,5];
+var D={
+Al:{E100:[[70.579,70.350,69.402,68.163,64.310,54.195],[0,.004,.04,.051,.983,.717]],
+G:[[29.279,29.245,29.105,28.924,28.301,26.611],[0,.001,.006,.007,.194,.167]],
+B:[[78.929,78.786,78.227,77.628,76.197,73.286],[0,.001,.003,.023,.269,.437]],
+sig:[[7.735,7.397,6.601,6.008,5.277,3.613],[.072,.071,.203,.139,.076,.058]],
+eps:[[.141,.134,.122,.112,.106,.088],[.002,.001,.005,.003,.001,.003]],
+Et:[[63.737,63.548,61.428,59.546,56.802,47.467],[1.398,.756,1.359,2.387,1.372,1.064]],
+C11:[[113.758,113.496,112.445,111.198,107.737,99.529]],C12:[[61.514,61.431,61.117,60.843,60.427,60.165]],
+C44:[[31.596,31.606,31.655,31.731,31.904,32.568]]},
+W:{E100:[[410.304,409.647,406.980,403.365,396.193,372.400],[0,.001,.012,.227,.240,.185]],
+G:[[160.698,160.897,161.531,161.771,162.165,157.964],[0,.001,.017,.194,.220,.215]],
+B:[[309.132,309.350,310.000,309.992,310.128,302.476],[0,.002,.044,.363,.388,.181]],
+sig:[[27.030,26.960,26.742,26.502,25.956,24.045],[.018,.025,.036,.029,.065,.164]],
+eps:[[.097,.097,.097,.097,.095,.087],[.003,.004,.002,.001,.002,.004]],
+Et:[[404.634,404.622,400.453,395.490,386.685,360.375],[2.257,.739,1.623,2.226,.801,.372]],
+C11:[[523.035,522.825,521.771,519.565,515.343,494.216]],C12:[[202.180,202.612,204.114,205.205,207.520,206.606]],
+C44:[[160.878,161.426,163.359,164.906,167.914,168.177]]}};
+var P=[["E100","E[100], 0 K","GPa"],["G","Shear modulus G","GPa"],["B","Bulk modulus B","GPa"],["sig","Peak tensile stress","GPa"],["eps","Strain at first peak",""],["Et","E from tension, 300 K","GPa"]];
+var NM={Al:"Aluminum (FCC)",W:"Tungsten (BCC)"},CL={Al:"var(--al)",W:"var(--w)"};
+function $(i){return document.getElementById(i)}
+function f(v,u){return v.toFixed(v<1?3:v<100?2:1)+(u?" "+u:"")}
+
+function cards(){
+ var i=+$("sl").value;$("ov").textContent=C[i]+" %";
+ $("cards").innerHTML=["Al","W"].map(function(m){
+  return '<div class="metal" style="--c:'+CL[m]+'"><h3>'+NM[m]+'</h3>'+P.slice(0,5).map(function(p){
+   var a=D[m][p[0]],d=(a[0][i]/a[0][0]-1)*100;
+   return '<div class="r"><span>'+p[1]+'</span><b>'+f(a[0][i],p[2])+(a[1][i]?" ± "+f(a[1][i]):"")+'</b><i class="'+(d<-.05?"dn":"")+'">'+(i?(d>0?"+":"")+d.toFixed(1)+" %":"baseline")+'</i></div>';
+  }).join("")+'</div>';
+ }).join("");
+}
+
+function chart(el,S,o){
+ var W=620,H=330,L=58,R=14,T=14,B=46,w=W-L-R,h=H-T-B;
+ function xs(v){return L+(v-o.x0)/(o.x1-o.x0)*w}
+ function ys(v){return T+h-(v-o.y0)/(o.y1-o.y0)*h}
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+o.label+'">',i,v;
+ for(i=0;i<=5;i++){v=o.y0+(o.y1-o.y0)*i/5;s+='<line class="g" x1="'+L+'" x2="'+(W-R)+'" y1="'+ys(v)+'" y2="'+ys(v)+'"/><text class="t" x="'+(L-7)+'" y="'+(ys(v)+4)+'" text-anchor="end">'+v.toFixed(o.dy)+'</text>'}
+ for(i=0;i<=o.nx;i++){v=o.x0+(o.x1-o.x0)*i/o.nx;s+='<text class="t" x="'+xs(v)+'" y="'+(H-B+17)+'" text-anchor="middle">'+(+v.toFixed(2))+'</text>'}
+ s+='<text class="t" x="'+(L+w/2)+'" y="'+(H-6)+'" text-anchor="middle">'+o.xl+'</text><text class="t" transform="translate(13 '+(T+h/2)+') rotate(-90)" text-anchor="middle">'+o.yl+'</text>';
+ S.forEach(function(a){
+  s+='<polyline fill="none" style="stroke:'+a.c+';stroke-width:2" points="'+a.p.map(function(q){return xs(q[0])+","+ys(q[1])}).join(" ")+'"/>';
+  a.p.forEach(function(q){
+   if(q[2])s+='<line style="stroke:'+a.c+';stroke-width:1.5" x1="'+xs(q[0])+'" x2="'+xs(q[0])+'" y1="'+ys(q[1]-q[2])+'" y2="'+ys(q[1]+q[2])+'"/>';
+   if(q[3])s+='<circle r="4.5" cx="'+xs(q[0])+'" cy="'+ys(q[1])+'" style="fill:'+a.c+'"><title>'+q[3]+'</title></circle>';
+  });
+ });
+ el.innerHTML=s+'</svg><div class="lg">'+S.map(function(a){return '<span style="--c:'+a.c+'">'+a.n+'</span>'}).join("")+'</div>';
+}
+
+function trend(){
+ var k=$("ps").value,p=P.filter(function(x){return x[0]===k})[0];
+ var S=["Al","W"].map(function(m){var a=D[m][k];
+  return {n:m,c:CL[m],p:C.map(function(x,i){return [x,a[0][i]/a[0][0],a[1][i]/a[0][0],m+", "+x+" %: "+f(a[0][i],p[2])+" ± "+f(a[1][i])]})}});
+ var all=[];S.forEach(function(s){s.p.forEach(function(q){all.push(q[1]-q[2],q[1]+q[2])})});
+ chart($("c1"),S,{x0:0,x1:5,nx:5,y0:Math.floor(Math.min.apply(0,all)*20)/20,y1:Math.ceil(Math.max.apply(0,all)*20)/20,dy:2,
+  xl:"vacancy concentration (%)",yl:"property / value at 0 % vacancies",label:p[1]+" versus vacancy concentration"});
+}
+
+function table(){
+ var m=$("ms").value,d=D[m],cols=[["E100","E[100]"],["G","G"],["B","B"],["sig","Peak stress"],["eps","Peak strain"],["Et","E (tension)"],["C11","C11"],["C12","C12"],["C44","C44"]];
+ $("tb").innerHTML="<tr><th>Vacancies (%)</th>"+cols.map(function(c){return "<th>"+c[1]+"</th>"}).join("")+"</tr>"+
+  C.map(function(x,i){return "<tr><td>"+x+"</td>"+cols.map(function(c){var a=d[c[0]];return "<td>"+f(a[0][i])+(a[1]&&a[1][i]?" ± "+f(a[1][i]):"")+"</td>"}).join("")+"</tr>"}).join("");
+}
+
+function wchart(){
+ var n=function(k,v){return Array.apply(0,Array(k)).map(function(){return v})};
+ var bcc=n(9,2000).concat([1997,1961,1400,1400,1400,1397,1008],n(10,2000));
+ var fcc=n(9,0).concat([3,39,326,299,454,536,96],n(10,0));
+ var mk=function(g){return bcc.map(function(b,i){return [i*.01,g(b,fcc[i])/2000,0,""]})};
+ chart($("c2"),[{n:"BCC",c:"var(--al)",p:mk(function(b){return b})},{n:"FCC-like",c:"var(--w)",p:mk(function(b,c){return c})},{n:"Other",c:"var(--mut)",p:mk(function(b,c){return 2000-b-c})}],
+  {x0:0,x1:.25,nx:5,y0:0,y1:1,dy:1,xl:"engineering strain",yl:"fraction of atoms",label:"Tungsten local structure versus strain"});
+}
+
+$("ps").innerHTML=P.map(function(p){return '<option value="'+p[0]+'">'+p[1]+'</option>'}).join("");
+$("sl").addEventListener("input",cards);$("ps").addEventListener("change",trend);$("ms").addEventListener("change",table);
+cards();trend();table();wchart();
+</script>
+</body>
+</html>
